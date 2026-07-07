@@ -5,6 +5,7 @@ require("programs")
 ---------------------
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+secondaryMod = mainMod .. " + SHIFT" -- Used to move/swap tiled windows around
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 
@@ -25,6 +26,13 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- Move/swap the focused window with its neighbor in a direction; dwindle
+-- reflows sizes automatically, same as SUPER + drag onto another tile.
+hl.bind(secondaryMod .. " + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(secondaryMod .. " + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(secondaryMod .. " + up",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(secondaryMod .. " + down",  hl.dsp.window.move({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
